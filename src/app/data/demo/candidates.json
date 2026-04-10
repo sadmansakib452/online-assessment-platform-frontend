@@ -1,0 +1,14 @@
+[
+  {
+    "examId": "exam_1",
+    "candidates": [
+      { "id": "cand_1", "name": "Jhon Smith Doe", "refId": "12341341", "email": "jhon.smith@example.com" },
+      { "id": "cand_2", "name": "Arif Hossain", "refId": "16101121", "email": "arif.hossain@example.com" }
+    ]
+  },
+  {
+    "examId": "exam_2",
+    "candidates": []
+  }
+]
+

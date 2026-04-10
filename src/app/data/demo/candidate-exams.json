@@ -1,0 +1,31 @@
+[
+  {
+    "id": "cand_exam_1",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "durationMinutes": 30,
+    "questionCount": 20,
+    "negativeMarkingLabel": "-0.25/wrong"
+  },
+  {
+    "id": "cand_exam_2",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "durationMinutes": 30,
+    "questionCount": 20,
+    "negativeMarkingLabel": "-0.25/wrong"
+  },
+  {
+    "id": "cand_exam_3",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "durationMinutes": 30,
+    "questionCount": 20,
+    "negativeMarkingLabel": "-0.25/wrong"
+  },
+  {
+    "id": "cand_exam_4",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "durationMinutes": 30,
+    "questionCount": 20,
+    "negativeMarkingLabel": "-0.25/wrong"
+  }
+]
+

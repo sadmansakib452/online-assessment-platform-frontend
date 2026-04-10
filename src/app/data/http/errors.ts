@@ -1,0 +1,16 @@
+/**
+ * App-level error type that keeps failures traceable.
+ * This is intentionally small and serializable.
+ */
+export class AppError extends Error {
+  readonly code: string;
+  readonly cause?: unknown;
+
+  constructor(code: string, message: string, cause?: unknown) {
+    super(message);
+    this.name = "AppError";
+    this.code = code;
+    this.cause = cause;
+  }
+}
+

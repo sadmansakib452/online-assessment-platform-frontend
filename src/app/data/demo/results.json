@@ -1,0 +1,37 @@
+[
+  {
+    "examId": "exam_1",
+    "candidateId": "cand_1",
+    "totalScore": 2,
+    "maxScore": 3,
+    "items": [
+      {
+        "questionId": "q1",
+        "type": "radio",
+        "score": 1,
+        "prompt": "What is the Capital of Bangladesh?",
+        "options": ["Dhaka", "Chattogram", "Rajshahi", "Barishal"],
+        "correctOptionIndexes": [0],
+        "candidateOptionIndexes": [0]
+      },
+      {
+        "questionId": "q2",
+        "type": "checkbox",
+        "score": 1,
+        "prompt": "Select the correct answers.",
+        "options": ["A", "B", "C", "D"],
+        "correctOptionIndexes": [0, 2],
+        "candidateOptionIndexes": [0]
+      },
+      {
+        "questionId": "q3",
+        "type": "text",
+        "score": 1,
+        "prompt": "Write a brief of your capital city",
+        "correctText": "Dhaka is the capital city of Bangladesh.",
+        "candidateText": "Dhaka."
+      }
+    ]
+  }
+]
+

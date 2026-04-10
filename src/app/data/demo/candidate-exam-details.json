@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cand_exam_1",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "durationMinutes": 30,
+    "negativeMarkingLabel": "-0.25/wrong",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "radio",
+        "prompt": "Which of the following indicators is used to measure market volatility?",
+        "options": [
+          "Relative Strength Index (RSI)",
+          "Moving Average Convergence Divergence (MACD)",
+          "Bollinger Bands",
+          "Fibonacci Retracement"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "checkbox",
+        "prompt": "Select all indicators commonly used in technical analysis.",
+        "options": [
+          "Relative Strength Index (RSI)",
+          "Moving Average Convergence Divergence (MACD)",
+          "Bollinger Bands",
+          "Fibonacci Retracement"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Write a short note on how you approach risk management in trading."
+      }
+    ]
+  }
+]
+

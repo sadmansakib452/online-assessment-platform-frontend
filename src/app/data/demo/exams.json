@@ -1,0 +1,17 @@
+[
+  {
+    "id": "exam_1",
+    "title": "Psychometric Test for Management Trainee Officer",
+    "candidatesCount": 10000,
+    "questionSetCount": 3,
+    "examSlotCount": 3
+  },
+  {
+    "id": "exam_2",
+    "title": "Psychometric Test for Management Trainee Officer (Draft)",
+    "candidatesCount": null,
+    "questionSetCount": null,
+    "examSlotCount": null
+  }
+]
+
