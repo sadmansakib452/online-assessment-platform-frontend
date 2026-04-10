@@ -194,6 +194,6 @@ For a robust offline exam experience:
 ## Links
 
 - **Repository**: _(add your GitHub link here)_
-- **Live demo**: _(add link)_
+- **Live demo**: `https://online-assessment-platform-frontend-three.vercel.app/`
 - **Walkthrough video**: _(add link)_
 
