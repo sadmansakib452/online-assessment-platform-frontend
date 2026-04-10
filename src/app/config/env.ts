@@ -16,4 +16,3 @@ export const ENV = {
 } as const;
 
 export const USE_DEMO_DATA = !ENV.apiBaseUrl;
-

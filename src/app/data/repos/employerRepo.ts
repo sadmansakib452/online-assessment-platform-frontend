@@ -1,8 +1,17 @@
 import { ENV, USE_DEMO_DATA } from "@/app/config/env";
-import type { Candidate, CandidateResult, Exam, Id } from "@/app/types/employer";
+import type {
+  Candidate,
+  CandidateResult,
+  Exam,
+  Id,
+} from "@/app/types/employer";
 import { httpJson } from "@/app/data/http/client";
 import { AppError } from "@/app/data/http/errors";
-import { createExamId, readStoredExams, upsertExam } from "@/app/data/demo/examStore";
+import {
+  createExamId,
+  readStoredExams,
+  upsertExam,
+} from "@/app/data/demo/examStore";
 import type { AuthUser } from "@/app/auth/types";
 
 import demoExams from "@/app/data/demo/exams.json";
@@ -23,14 +32,25 @@ export const employerRepo = {
     const normalizedPassword = password.trim();
 
     if (!normalizedEmail || !normalizedPassword) {
-      throw new AppError("VALIDATION_ERROR", "Email and password are required.");
+      throw new AppError(
+        "VALIDATION_ERROR",
+        "Email and password are required.",
+      );
     }
 
     if (USE_DEMO_DATA) {
       const match = (
-        demoEmployers as Array<{ id: string; name: string; refId: string; email: string; password: string }>
+        demoEmployers as Array<{
+          id: string;
+          name: string;
+          refId: string;
+          email: string;
+          password: string;
+        }>
       ).find(
-        (x) => x.email.trim().toLowerCase() === normalizedEmail && String(x.password) === normalizedPassword
+        (x) =>
+          x.email.trim().toLowerCase() === normalizedEmail &&
+          String(x.password) === normalizedPassword,
       );
 
       if (!match) {
@@ -47,7 +67,10 @@ export const employerRepo = {
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     // Placeholder endpoint; align with backend later.
@@ -73,7 +96,10 @@ export const employerRepo = {
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
       // Defensive: USE_DEMO_DATA should have caught this.
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     // Placeholder endpoint; can be aligned with backend later.
@@ -92,7 +118,10 @@ export const employerRepo = {
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     return await httpJson<Exam>(`${baseUrl}/employer/exams/${examId}`);
@@ -101,7 +130,10 @@ export const employerRepo = {
   async createExam(input: Partial<Exam> & Pick<Exam, "title">): Promise<Exam> {
     if (USE_DEMO_DATA) {
       const exam: Exam = {
-        id: input.id && String(input.id).trim() ? (input.id as Id) : createExamId(),
+        id:
+          input.id && String(input.id).trim()
+            ? (input.id as Id)
+            : createExamId(),
         title: input.title,
         candidatesCount: input.candidatesCount ?? null,
         questionSetCount: input.questionSetCount ?? null,
@@ -115,7 +147,10 @@ export const employerRepo = {
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     return await httpJson<Exam>(`${baseUrl}/employer/exams`, {
@@ -127,7 +162,10 @@ export const employerRepo = {
   async updateExam(examId: Id, next: Exam): Promise<Exam> {
     if (USE_DEMO_DATA) {
       if (!String(examId).trim()) {
-        throw new AppError("VALIDATION_ERROR", "Exam id is required to update an exam.");
+        throw new AppError(
+          "VALIDATION_ERROR",
+          "Exam id is required to update an exam.",
+        );
       }
       const exam: Exam = { ...next, id: examId };
       upsertExam(exam);
@@ -136,7 +174,10 @@ export const employerRepo = {
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     return await httpJson<Exam>(`${baseUrl}/employer/exams/${examId}`, {
@@ -147,36 +188,46 @@ export const employerRepo = {
 
   async listCandidates(examId: Id): Promise<Candidate[]> {
     if (USE_DEMO_DATA) {
-      const row = (demoCandidates as Array<{ examId: Id; candidates: Candidate[] }>).find(
-        (x) => x.examId === examId
-      );
+      const row = (
+        demoCandidates as Array<{ examId: Id; candidates: Candidate[] }>
+      ).find((x) => x.examId === examId);
       return row?.candidates ?? [];
     }
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
-    return await httpJson<Candidate[]>(`${baseUrl}/employer/exams/${examId}/candidates`);
+    return await httpJson<Candidate[]>(
+      `${baseUrl}/employer/exams/${examId}/candidates`,
+    );
   },
 
-  async getCandidateResult(examId: Id, candidateId: Id): Promise<CandidateResult | null> {
+  async getCandidateResult(
+    examId: Id,
+    candidateId: Id,
+  ): Promise<CandidateResult | null> {
     if (USE_DEMO_DATA) {
       const row = (demoResults as CandidateResult[]).find(
-        (x) => x.examId === examId && x.candidateId === candidateId
+        (x) => x.examId === examId && x.candidateId === candidateId,
       );
       return row ?? null;
     }
 
     const baseUrl = ENV.apiBaseUrl;
     if (!baseUrl) {
-      throw new AppError("CONFIG_ERROR", "VITE_API_BASE_URL is required for API mode.");
+      throw new AppError(
+        "CONFIG_ERROR",
+        "VITE_API_BASE_URL is required for API mode.",
+      );
     }
 
     return await httpJson<CandidateResult>(
-      `${baseUrl}/employer/exams/${examId}/candidates/${candidateId}/result`
+      `${baseUrl}/employer/exams/${examId}/candidates/${candidateId}/result`,
     );
   },
 };
-

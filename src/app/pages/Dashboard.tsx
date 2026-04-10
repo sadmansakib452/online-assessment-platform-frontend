@@ -28,7 +28,8 @@ export default function Dashboard() {
       })
       .catch((err) => {
         if (!isMounted) return;
-        const msg = err instanceof Error ? err.message : "Failed to load exams.";
+        const msg =
+          err instanceof Error ? err.message : "Failed to load exams.";
         setErrorMessage(msg);
       })
       .finally(() => {
@@ -78,8 +79,10 @@ export default function Dashboard() {
   };
 
   const flashMessage = useMemo(() => {
-    if (searchParams.get("created") === "1") return "Online test created successfully.";
-    if (searchParams.get("updated") === "1") return "Online test updated successfully.";
+    if (searchParams.get("created") === "1")
+      return "Online test created successfully.";
+    if (searchParams.get("updated") === "1")
+      return "Online test updated successfully.";
     return null;
   }, [searchParams]);
 
@@ -88,7 +91,9 @@ export default function Dashboard() {
       <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-[80px] py-[40px]">
         {flashMessage ? (
           <div className="mb-[16px] rounded-[12px] border border-[#bbf7d0] bg-[#f0fdf4] px-[14px] py-[12px] text-[#15803d] flex items-center justify-between gap-[12px]">
-            <p className="text-[14px] font-['Inter:Medium',sans-serif] font-medium">{flashMessage}</p>
+            <p className="text-[14px] font-['Inter:Medium',sans-serif] font-medium">
+              {flashMessage}
+            </p>
             <button
               type="button"
               onClick={() => {
@@ -157,7 +162,8 @@ export default function Dashboard() {
               No Online Test Available
             </p>
             <p className="font-['Inter:Regular',sans-serif] text-[14px] text-[#64748b]">
-              Currently, there are no online tests available. Please check back later for updates.
+              Currently, there are no online tests available. Please check back
+              later for updates.
             </p>
           </div>
         ) : (
@@ -180,7 +186,12 @@ export default function Dashboard() {
                       aria-label="Edit exam"
                       title="Edit"
                     >
-                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                      <svg
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
                         <path
                           d="M12 20h9"
                           stroke="#64748b"
@@ -202,7 +213,12 @@ export default function Dashboard() {
                   <div className="flex flex-col gap-[10px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-[20px] mb-[16px]">
                     <div className="flex items-center gap-[8px] text-[#64748b]">
                       <div className="size-[18px]">
-                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                        <svg
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
                           <path
                             d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
                             stroke="currentColor"
@@ -235,13 +251,20 @@ export default function Dashboard() {
                       </div>
                       <p className="font-['Inter:Regular',sans-serif] text-[12px]">
                         Candidates:{" "}
-                        <span className="text-[#334155]">{formatCount(exam.candidatesCount)}</span>
+                        <span className="text-[#334155]">
+                          {formatCount(exam.candidatesCount)}
+                        </span>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-[8px] text-[#64748b]">
                       <div className="size-[18px]">
-                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                        <svg
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
                           <path
                             d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"
                             stroke="currentColor"
@@ -260,13 +283,20 @@ export default function Dashboard() {
                       </div>
                       <p className="font-['Inter:Regular',sans-serif] text-[12px]">
                         Question Set:{" "}
-                        <span className="text-[#334155]">{formatCount(exam.questionSetCount)}</span>
+                        <span className="text-[#334155]">
+                          {formatCount(exam.questionSetCount)}
+                        </span>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-[8px] text-[#64748b]">
                       <div className="size-[18px]">
-                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                        <svg
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
                           <path
                             d="M3 7h18M7 3v18"
                             stroke="currentColor"
@@ -285,7 +315,9 @@ export default function Dashboard() {
                       </div>
                       <p className="font-['Inter:Regular',sans-serif] text-[12px]">
                         Exam Slots:{" "}
-                        <span className="text-[#334155]">{formatCount(exam.examSlotCount)}</span>
+                        <span className="text-[#334155]">
+                          {formatCount(exam.examSlotCount)}
+                        </span>
                       </p>
                     </div>
                   </div>

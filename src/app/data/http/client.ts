@@ -8,7 +8,10 @@ type Json = unknown;
  * Error-first rule:
  * - Always throw structured errors with context.
  */
-export async function httpJson<T = Json>(input: string, init?: RequestInit): Promise<T> {
+export async function httpJson<T = Json>(
+  input: string,
+  init?: RequestInit,
+): Promise<T> {
   let res: Response;
   try {
     res = await fetch(input, {
@@ -26,7 +29,7 @@ export async function httpJson<T = Json>(input: string, init?: RequestInit): Pro
     const text = await res.text().catch(() => "");
     throw new AppError(
       "HTTP_ERROR",
-      `Request failed with status ${res.status}${text ? `: ${text}` : ""}`
+      `Request failed with status ${res.status}${text ? `: ${text}` : ""}`,
     );
   }
 
@@ -36,4 +39,3 @@ export async function httpJson<T = Json>(input: string, init?: RequestInit): Pro
     throw new AppError("BAD_JSON", "Failed to parse JSON response.", cause);
   }
 }
-

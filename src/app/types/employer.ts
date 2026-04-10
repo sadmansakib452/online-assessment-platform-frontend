@@ -75,4 +75,3 @@ export type CandidateResultItem =
 export type CandidateResult = CandidateResultSummary & {
   items: CandidateResultItem[];
 };
-
